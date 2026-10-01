@@ -5,7 +5,8 @@ build/
 dist/
 wheels/
 *.egg-info
-
+src/.envs/*
+!src/.envs/.env.example
 # Virtual environments
 .venv
 ### Python ###
