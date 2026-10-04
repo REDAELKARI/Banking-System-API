@@ -1,8 +1,8 @@
 from fastapi import FastAPI
-from api.main import api_router
-from core.config import settings
+from src.backend.app.api.main import api_router
+from src.backend.app.core.config import settings
 from contextlib import asynccontextmanager
-from core.db import init_db
+from src.backend.app.core.db import init_db
 
 
 @asynccontextmanager

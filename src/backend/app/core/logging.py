@@ -1,5 +1,5 @@
 import os
-from core.config import settings
+from src.backend.app.core.config import settings
 from loguru import logger
 
 
