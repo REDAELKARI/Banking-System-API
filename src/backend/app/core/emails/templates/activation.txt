@@ -1,0 +1,20 @@
+{% extends "base.html" %} 
+
+{% block header %} Activate Your Account {% endblock %} 
+
+{% block content %}
+Welcome to {{ site_name }}!
+
+Thank you for registering with us. Please click the button below to activate your account:
+
+{{ activation_url }}
+
+
+If the button does not work, copy and past the following link into your browser:
+
+
+{{ activation_url }}
+
+This link will expire in {{ expiry_time }} minutes.
+
+{% endblock %}
