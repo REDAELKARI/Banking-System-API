@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     PROJECT_DESCRIPITON: str = ""
     API_V1_STR: str = ""
     SITE_NAME: str =""
+    SUPPORT_EMAIL: str = ""
     DATABASE_URL: str =""
     MAIL_FROM: str = ""
     MAIL_FROM_NAME: str = ""
@@ -35,6 +36,10 @@ class Settings(BaseSettings):
     OTP_EXPIRATION_MINUTES: int=2 if ENVIRONMENT == "local" else 5
     LOGIN_ATTEMPTS: int = 3
     LOCKOUT_DURATION_MINUTES: int= 2 if ENVIRONMENT == "local" else 5
+    ACTIVATION_TOKEN_EXPIRATION_MINUTES: int= 2 if ENVIRONMENT == "local" else 5
+    API_BASE_URL: str = ""
+    JWT_SECRET_KEY: str = ""
+    JWT_ALGORITHM: str = "HS256"
     
     
     
