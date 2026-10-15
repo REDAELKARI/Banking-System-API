@@ -18,10 +18,10 @@ celery_app.conf.update(
     result_extended=True,
     result_backend_always_retry=True,
     result_expires=3600,
-    task_time_limit=5*60,
-    task_soft_time_limit=5 *60,
+    task_time_limit=5 * 60,
+    task_soft_time_limit=5 * 60,
     worker_send_task_events=True,
-    task_acks_late= True,
+    task_acks_late=True,
     task_reject_on_worker_lost=True,
     worker_prefetch_multiplier=1,
     task_default_retry_delay=300,
@@ -31,12 +31,10 @@ celery_app.conf.update(
     worker_max_tasks_per_child=1000,
     worker_max_memory_per_child=50000,
     worker_log_format="[%(asctime)s: %(levelname)s/%(processName)s] %(message)s",
-    worker_task_log_format="[%(asctime)s: %(levelname)s/%(processName)s][%(task_name)s(%(task_id)s)] %(message)s"
+    worker_task_log_format="[%(asctime)s: %(levelname)s/%(processName)s][%(task_name)s(%(task_id)s)] %(message)s",
 )
 
 
-celery_app.autodiscover_tasks(
-    packages=["src.backend.app.core.tasks"],
-    related_name="tasks",
-    force=True,
+celery_app.conf.imports = (
+    "src.backend.app.core.tasks.email",
 )

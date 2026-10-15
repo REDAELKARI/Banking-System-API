@@ -8,7 +8,7 @@ TEMPLATES_DIR = Path(__file__).parent / "templates"
 
 email_conf = ConnectionConfig(
     MAIL_FROM=settings.MAIL_FROM,
-    MAIL_DEBUG=settings.MAIL_FROM_NAME,
+    MAIL_FROM_NAME=settings.MAIL_FROM_NAME,
     MAIL_PORT=settings.SMTP_PORT,
     MAIL_SERVER=settings.SMTP_HOST,
     MAIL_USERNAME="",

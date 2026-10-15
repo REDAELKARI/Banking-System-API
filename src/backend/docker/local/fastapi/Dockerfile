@@ -41,9 +41,9 @@ RUN groupadd -r ${APP_GROUP} && \
     useradd -r -g ${APP_GROUP} -d ${APP_HOME} -m ${APP_USER}
 
 
-RUN mkdir -p ${APP_HOME}/backend/app/logs && \
-    chown -R ${APP_USER}:${APP_GROUP} ${APP_HOME}/backend/app/logs && \
-    chmod 775 ${APP_HOME}/backend/app/logs
+RUN mkdir -p ${APP_HOME}/src/backend/app/logs && \
+    chown -R ${APP_USER}:${APP_GROUP} ${APP_HOME}/src/backend/app/logs && \
+    chmod 775 ${APP_HOME}/src/backend/app/logs
 
 
 COPY --from=python-build-stage /usr/src/app/wheels /wheels/
