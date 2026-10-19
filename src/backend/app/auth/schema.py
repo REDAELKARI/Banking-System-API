@@ -79,6 +79,12 @@ class UserReadSchema(BaseUserSchema):
 class EmailRequestSchema(SQLModel):
     email: EmailStr
 
+class LoginRquestSchema(SQLModel):
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=40)
+
+
+
 class OTPVerfiyRequestSchema(SQLModel):
     email: EmailStr
     otp: str = Field(
