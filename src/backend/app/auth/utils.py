@@ -46,14 +46,16 @@ def create_activation_token(id: uuid.UUID) -> str:
     )
 
 def create_jwt_token(id: uuid.UUID, type: str = settings.COOKIE_ACCESS_NAME) -> str:
-    expire_minutes = (
-        settings.JWT_ACCESS_TOKEN_EXPERATION_MINUTES if type == settings.COOKIE_ACCESS_NAME else settings.JWT_REFRESH_TOKEN_EXPIRATION_DAYS
-    )
+    if type == settings.COOKIE_ACCESS_NAME:
+        expires_delta = timedelta(minutes=settings.JWT_ACCESS_TOKEN_EXPERATION_MINUTES)
+    else:
+        expires_delta = timedelta(days=settings.JWT_REFRESH_TOKEN_EXPIRATION_DAYS)
+
 
     payload = {
         "id": str(id),
         "type": type,
-        "exp": datetime.now(timezone.utc) + timedelta(minutes=expire_minutes),
+        "exp": datetime.now(timezone.utc) + expires_delta,
         "iat": datetime.now(timezone.utc)
     }
 
