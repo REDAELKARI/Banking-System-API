@@ -1,10 +1,15 @@
+from typing import TYPE_CHECKING
 import uuid
 from datetime import datetime, timezone
-from sqlmodel import Field, Column
+from sqlmodel import Field, Column, Relationship
 from pydantic import computed_field
 from sqlalchemy.dialects import postgresql as pg
 from sqlalchemy import text, func
 from src.backend.app.auth.schema import BaseUserSchema, RoleChoicesSchema
+
+if TYPE_CHECKING:
+    from src.backend.app.user_profile.models import Profile
+    
 
 class User(BaseUserSchema, table=True):
     id: uuid.UUID = Field(
@@ -35,6 +40,14 @@ class User(BaseUserSchema, table=True):
                 onupdate=func.current_timestamp(),
             )
         )
+
+    profile: "Profile" = Relationship(
+        back_populates="user",
+        sa_relationship_kwargs={
+            "uselist":False,
+            "lazy":"selectin"
+        }
+    )
 
     @computed_field
     @property

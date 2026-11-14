@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from .routes import home
 from src.backend.app.api.routes.auth import register, activate, login, reset_password, refresh, logout
+from src.backend.app.api.routes.profile import create
 
 
 api_router = APIRouter()
@@ -12,3 +13,4 @@ api_router.include_router(login.router)
 api_router.include_router(reset_password.router)
 api_router.include_router(refresh.router)
 api_router.include_router(logout.router)
+api_router.include_router(create.router)
