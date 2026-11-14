@@ -1,6 +1,6 @@
 from pydantic_settings import SettingsConfigDict, BaseSettings
 from typing import Literal
-
+import cloudinary
 
 class Settings(BaseSettings):
     ENVIRONMENT: Literal["local", "staging", "production"] = "local"
@@ -52,6 +52,16 @@ class Settings(BaseSettings):
     COOKIE_PATH: str = "/"
     SIGNING_KEY: str = ""
     PASSWORD_RESET_TOKEN_EXPIRATION_MINUTES: int = 3 if ENVIRONMENT == "local" else 5
+
+    CLOUDINARY_CLOUD_NAME : str = ""
+    CLOUDINARY_API_KEY : str = ""
+    CLOUDINARY_API_SECRET_KEY : str = ""
+
+    ALLOWED_MIME_TYPES: list[str] = ["image/jpeg", "image/png", "image/jpg"]
+    MAX_FILE_SIZE: int = 5 * 1024 * 1024
+    MAX_DIMENSION: int = 4096
+
+
     
     
     
@@ -59,3 +69,8 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
+cloudinary.config(
+    cloud_name = settings.CLOUDINARY_CLOUD_NAME,
+    api_key = settings.CLOUDINARY_API_KEY,
+    api_secret = settings.CLOUDINARY_API_SECRET_KEY
+)
