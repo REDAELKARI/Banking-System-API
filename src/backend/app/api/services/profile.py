@@ -4,7 +4,7 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from sqlmodel import select
 
 from src.backend.app.user_profile.models import Profile
-from src.backend.app.user_profile.schema import ProfileCreateSchema
+from src.backend.app.user_profile.schema import ProfileCreateSchema, ProfileUpdateSchema
 from src.backend.app.core.logging import get_logger
 
 
@@ -58,4 +58,42 @@ async def create_user_profile(user_id: uuid.UUID, profile_data: ProfileCreateSch
             }
         )
 
-    
+async def update_user_profile(
+        user_id: uuid.UUID, profile_data: ProfileUpdateSchema, session: AsyncSession 
+) -> Profile:
+    try:
+        profile = await get_user_profile(user_id, session)
+        if not profile:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail={
+                    "status":"error",
+                    "message":"Profile not found",
+                    "action":"Please create a profile"
+                }
+            )
+        update_data = profile_data.model_dump(exclude_unset=True)
+
+        for field, value in update_data.items():
+            if field not in [
+                "profile_photo",
+                   "id_photo",
+                     "signature_photo"
+            ]:
+                setattr(profile, field, value)
+        await session.commit()
+        await session.refresh(profile)
+
+        logger.info(f"Updated profile for user {user_id}")
+        
+    except HTTPException as http_ex:
+        raise http_ex
+    except Exception as e:
+        logger.error(f"Error creating the user profile: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail={
+                "status":"error",
+                "message":"Failed to create the user profile"
+            }
+        )   
