@@ -33,7 +33,7 @@ celery_app.conf.update(
     worker_prefetch_multiplier=1,
     task_default_retry_delay=300,
     task_max_retries=3,
-    task_default_queue="nextgen_tasks",
+    task_default_queue="banky_tasks",
     task_create_missing_queues=True,
     worker_max_tasks_per_child=1000,
     worker_max_memory_per_child=50000,
@@ -42,7 +42,7 @@ celery_app.conf.update(
 )
 
 celery_app.autodiscover_tasks(
-    packages=["backend.app.core.tasks"],
+    packages=["src.backend.app.core.tasks"],
     related_name="tasks",
     force=True,
 )
