@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from .routes import home
 from src.backend.app.api.routes.auth import register, activate, login, reset_password, refresh, logout
-from src.backend.app.api.routes.profile import create, update, upload, me
+from src.backend.app.api.routes.profile import create, update, upload, me, all_profiles
 
 
 api_router = APIRouter()
@@ -17,4 +17,5 @@ api_router.include_router(create.router)
 api_router.include_router(update.router)
 api_router.include_router(upload.router)
 api_router.include_router(me.router)
+api_router.include_router(all_profiles.router)
 
