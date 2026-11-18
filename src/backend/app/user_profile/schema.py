@@ -6,34 +6,14 @@ from pydantic_extra_types.phone_numbers import PhoneNumber
 from pydantic import field_validator
 from src.backend.app.user_profile.utils import validate_id_dates
 from src.backend.app.auth.schema import RoleChoicesSchema
+from src.backend.app.user_profile.enums import (
+    SalutationSchema,
+    GenderSchema,
+    MaritalStatusSchema,
+    IdentificationTypeSchema,
+    EmploymentStatusSchema,
+)   
 
-class SalutationSchema(str, Enum):
-    Mr = "Mr"
-    Mrs = "Mrs"
-    Miss = "Miss"
-
-
-class GenderSchema(str, Enum):
-    Male = "Male"
-    Female = "Female"
-
-class MaritalStatusSchema(str, Enum):
-    Married = "Married"
-    Divorced = "Divorced"
-    Widowed = "Widowed"
-    Single = "Single"
-
-class IdentificationTypeSchema(str, Enum):
-    Passport = "Passport"
-    Drivers_License = "Drivers_License"
-    National_ID = "National_ID"
-
-class EmploymentStatusSchema(str, Enum):
-    Employed = "Employed"
-    Unemployed = "Unemployed"
-    Self_Employed = "Self_Employed"
-    Student = "Student"
-    Retired = "Retired"
 
 class ProfileBaseSchema(SQLModel):
     title: SalutationSchema
@@ -103,10 +83,6 @@ class ProfileUpdateSchema(ProfileBaseSchema):
             validate_id_dates(values.data["id_issue_date"], v)
         return v
     
-class ImageTypeSchema(str, Enum):
-    PROFILE_PHOTO = "profile_photo"
-    ID_PHOTO = "id_photo"
-    SIGNATURE_PHOTO = "signature_photo"
 
 class ProfileResponseSchema(SQLModel):
     username: str

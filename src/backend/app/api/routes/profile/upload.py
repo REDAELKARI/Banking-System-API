@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, status
 from src.backend.app.api.services.profile import (
     initiate_image_upload, update_profile_image_url
 )
-from src.backend.app.user_profile.schema import ImageTypeSchema
+from src.backend.app.user_profile.enums import ImageTypeSchema
 from src.backend.app.core.celery_app import celery_app
 from src.backend.app.api.routes.auth.deps import CurrentUser
 from src.backend.app.core.utils.image import validate_image
