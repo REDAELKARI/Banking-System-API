@@ -4,11 +4,11 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from sqlmodel import select, col
 
 from src.backend.app.user_profile.models import Profile
-from src.backend.app.user_profile.schema import ProfileCreateSchema, ProfileUpdateSchema, ImageTypeSchema, RoleChoicesSchema
+from src.backend.app.user_profile.schema import ProfileCreateSchema, ProfileUpdateSchema, RoleChoicesSchema
 from src.backend.app.core.logging import get_logger
 from src.backend.app.core.tasks.image_upload import upload_profile_image_task
 from src.backend.app.auth.models import User
-
+from src.backend.app.user_profile.enums import ImageTypeSchema
 logger = get_logger()
 
 async def get_user_profile(user_id: uuid.UUID, session: AsyncSession)-> Profile | None:
@@ -203,7 +203,7 @@ async def get_all_user_profiles(
         current_user: User,
         skip: int = 0,
         limit: int = 20
-)-> tuples[list[User], int]:
+)-> tuple[list[User], int]:
     try:
         if current_user.role != RoleChoicesSchema.BRANCH_MANAGER:
             raise HTTPException(
