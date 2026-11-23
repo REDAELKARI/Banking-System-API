@@ -11,7 +11,7 @@ logger = get_logger()
 router = APIRouter(prefix="/next-of-kin")
 
 @router.get(
-    "all",
+    "/all",
     response_model=list[NextOfKinReadSchema],
     status_code=status.HTTP_200_OK,
     description="Get all next of kins for authenticated user"

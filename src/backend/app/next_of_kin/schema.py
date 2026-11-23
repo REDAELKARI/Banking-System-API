@@ -8,7 +8,7 @@ from src.backend.app.next_of_kin.enums import RelationshipTypeEnum
 
 class NextOfKinBaseSchema(SQLModel):
     full_name: str = Field(min_length=2, max_length=100)
-    relatioship: RelationshipTypeEnum
+    relationship: RelationshipTypeEnum
     email: EmailStr
     phone_number: PhoneNumber
     address: str
@@ -30,7 +30,7 @@ class NextOfKinReadSchema(NextOfKinBaseSchema):
 
 class NextOfKinUpdateSchema(NextOfKinBaseSchema):
     full_name: str  | None = None
-    relatioship: RelationshipTypeEnum | None = None
+    relationship: RelationshipTypeEnum | None = None
     email: EmailStr | None = None
     phone_number: PhoneNumber | None = None
     address: str | None = None
