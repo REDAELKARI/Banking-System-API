@@ -1,5 +1,5 @@
 from uuid import UUID
-
+from datetime import datetime, timezone
 from fastapi import HTTPException, status
 from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
@@ -9,6 +9,7 @@ from src.backend.app.core.logging import get_logger
 from src.backend.app.bank_account.models import BankAccount
 from src.backend.app.bank_account.schema import BankAccountCreateSchema
 from src.backend.app.bank_account.utils import generate_account_number
+from src.backend.app.bank_account.enums import AccountStatusEnum
 from src.backend.app.auth.models import User
 
 
@@ -116,6 +117,61 @@ async def create_bank_account(
             }
         )
 
+async def activate_bank_account(
+        account_id: UUID,
+        verified_by: UUID,
+        session: AsyncSession
+)-> tuple[BankAccount, User]:
+    try:
+        statement = (
+            select(BankAccount, User).join(User).where(BankAccount.id == account_id, BankAccount.user_id != verified_by)
+        )
+        result = await session.exec(statement)
+        account_user_tuple = result.first()
+
+        if not account_user_tuple:
+            raise HTTPException(
+                status_code =status.HTTP_404_NOT_FOUND,
+                detail= {
+                    "status":"error",
+                    "message":"Bank account not found"
+                }
+            )
+
+        account, user = account_user_tuple
+        if account.account_status == AccountStatusEnum.Active:
+            raise HTTPException(
+                status_code = status.HTTP_400_BAD_REQUEST,
+                detail={
+                    "status":"error",
+                    "message":"Account is already activated"
+                }
+            )
+
+        account.kyc_submitted = True
+        account.kyc_verified = True
+        account.kyc_verified_on = datetime.now(timezone.utc)
+        account.kyc_verified_by = verified_by
+
+        session.add(account)
+        await session.commit()
+        await session.refresh(account)
+
+        return account, user
+
+    except HTTPException as http_ex:
+        await session.rollback()
+        raise http_ex
+    except Exception as e:
+        await session.rollback()
+        logger.error(f"Failed to activate bank acount : {e}")
+        raise HTTPException(
+            status_code= status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail= {
+                "status":"error",
+                "message":"Failed to activate bank account"
+            }
+        )
     
 
 
