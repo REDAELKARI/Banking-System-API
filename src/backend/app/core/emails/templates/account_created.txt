@@ -18,5 +18,6 @@ Here are the details of your account:
 - Currency: {{ currency }}
 
 
-Important: To fully activate your account, please visit our nearest bank branch with your {{ identification_ type }} or any other valid ID document for verification
+Important: To fully activate your account, please visit our nearest bank branch with your {{ identification_type }} or any other valid ID document for verification
 
+{% endblock %}
