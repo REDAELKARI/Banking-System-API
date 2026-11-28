@@ -1,0 +1,44 @@
+from decimal import Decimal
+from datetime import datetime
+from src.backend.app.core.emails.base import EmailTemplate
+from src.backend.app.core.config import settings
+
+
+class DepositAlertEmail(EmailTemplate):
+    template_name = "deposit_alert.html"
+    template_name_plain = "deposit_alert.txt"
+    subject = "Deposit Alert"
+
+
+
+async def send_deposit_alert(
+    email: str,
+    full_name: str,
+    action: str,
+    amount: Decimal,
+    account_name: str,
+    account_number: str,
+    currency: str,
+    description: str,
+    transaction_date: datetime,
+    refrence: str,
+    balance: Decimal
+) -> None:
+    context = {
+        "full_name": full_name,
+        "action": action,
+        "amount": amount,
+        "account_name": account_name,
+        "account_number": account_number,
+        "currency":currency,
+        "description": description,
+        "transaction_date": transaction_date,
+        "refrence": balance,
+        "balance": balance,
+        "site_name": settings.SITE_NAME,
+        "support_email": settings.SUPPORT_EMAIL
+    }
+
+    await DepositAlertEmail.send_email(email_to=email, context=context)
+
+

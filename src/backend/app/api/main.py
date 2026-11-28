@@ -8,6 +8,15 @@ from src.backend.app.api.routes.next_of_kin import update as update_next_of_kin
 from src.backend.app.api.routes.next_of_kin import all, delete
 from src.backend.app.api.routes.bank_account import create as create_bank_account
 from src.backend.app.api.routes.bank_account import activate as activate_bank_account
+from src.backend.app.api.routes.bank_account import deposit
+
+
+
+
+
+
+
+
 api_router = APIRouter()
 
 api_router.include_router(home.router)
@@ -28,6 +37,7 @@ api_router.include_router(update_next_of_kin.router)
 api_router.include_router(delete.router)
 api_router.include_router(create_bank_account.router)
 api_router.include_router(activate_bank_account.router)
+api_router.include_router(deposit.router)
 
 
 

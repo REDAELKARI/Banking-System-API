@@ -11,6 +11,8 @@ if TYPE_CHECKING:
     from src.backend.app.user_profile.models import Profile
     from src.backend.app.next_of_kin.models import NextOfKin
     from src.backend.app.bank_account.models import BankAccount
+    from src.backend.app.transaction.models import Transaction
+
 
 
 
@@ -58,6 +60,20 @@ class User(BaseUserSchema, table=True):
         back_populates="user"
     )
 
+    sent_transactions: list["Transaction"] = Relationship(
+        back_populates="sender",
+        sa_relationship_kwargs={"foreign_keys":"Transaction.sender_id"}
+    )
+
+    recieved_transactions: list["Transaction"] = Relationship(
+        back_populates="reciever",
+        sa_relationship_kwargs={"foreign_keys":"Transaction.reciever_id"}
+    )
+
+    processed_transactions: list["Transaction"] = Relationship(
+        back_populates="processor",
+        sa_relationship_kwargs={"foreign_keys":"Transaction.processed_by"}
+    )
 
     @computed_field
     @property
