@@ -4,7 +4,6 @@ from src.backend.app.api.routes.auth import register, activate, login, reset_pas
 from src.backend.app.api.routes.profile import create, update, upload, me, all_profiles
 from src.backend.app.api.routes.next_of_kin import create as create_next_of_kin
 from src.backend.app.api.routes.next_of_kin import update as update_next_of_kin
-
 from src.backend.app.api.routes.next_of_kin import all, delete
 from src.backend.app.api.routes.bank_account import create as create_bank_account
 from src.backend.app.api.routes.bank_account import activate as activate_bank_account
