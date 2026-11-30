@@ -54,3 +54,4 @@ async def mark_transaction_failed(
         logger.error(f"Error marking transaction as failed: {e}")
 
         raise
+
