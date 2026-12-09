@@ -64,7 +64,7 @@ async def create_deposit(
                 currency=currency_value,
                 description=transaction.description,
                 transaction_date=transaction.completed_at or transaction.created_at,
-                refrence= transaction.refrence,
+                reference= transaction.reference,
                 balance= transaction.balance_after
             )
 
@@ -75,7 +75,7 @@ async def create_deposit(
                 "message":"Deposit processed succesfully",
                 "data":{
                     "transaction_id": transaction.id,
-                    "refrence": transaction.refrence,
+                    "reference": transaction.reference,
                     "amount":transaction.amount,
                     "balance":transaction.balance_after,
                     "status":transaction.status

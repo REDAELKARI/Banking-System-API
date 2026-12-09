@@ -152,7 +152,7 @@ async def activate_bank_account(
         account.kyc_verified = True
         account.kyc_verified_on = datetime.now(timezone.utc)
         account.kyc_verified_by = verified_by
-
+        account.account_status = AccountStatusEnum.Active
         session.add(account)
         await session.commit()
         await session.refresh(account)

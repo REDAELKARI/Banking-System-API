@@ -14,7 +14,7 @@ A transaction has accurred on your account with the following details:
     
     Description: {{ description }}
     Date: {{ transaction_date }}
-    Refrence: {{ reference }}
+    reference: {{ reference }}
     Available Balance: {{ currency }} {{ balance }}
  
 

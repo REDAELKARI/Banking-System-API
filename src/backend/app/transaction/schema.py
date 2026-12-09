@@ -11,41 +11,38 @@ from sqlalchemy.dialects.postgresql import JSONB
 class TransactionBaseSchema(SQLModel):
     amount: Annotated[Decimal, Field(decimal_places=2, ge=0)]
     description: str = Field(max_length=250)
-    refrence: str = Field(unique=True, index=True)
+    reference: str = Field(unique=True, index=True)
     transaction_type: TransactionTypeEnum
     transaction_category: TransactionCategoryEnum
-    status: TransactionStatusEnum = Field(
-        default= TransactionStatusEnum.Pending
-    )
+    status: TransactionStatusEnum = Field(default=TransactionStatusEnum.Pending)
     balance_before: Annotated[Decimal, Field(decimal_places=2)]
     balance_after: Annotated[Decimal, Field(decimal_places=2)]
 
     transaction_metadata: dict | None = Field(default=None, sa_column=Column(JSONB))
 
     failed_reason: str | None = Field(default=None)
+    
 
 
 class TransactionCreateSchema(TransactionBaseSchema):
     pass
 
+
 class TransactionReadSchema(TransactionBaseSchema):
     id: uuid.UUID
 
     created_at: datetime = Field(
-        sa_column=Column(
-            pg.TIMESTAMP(timezone=True), nullable=False
-        )
+        sa_column=Column(pg.TIMESTAMP(timezone=True), nullable=False)
     )
 
-    completed_at: datetime = Field(
-        default=None,
-        sa_column=Column(
-            pg.TIMESTAMP(timezone=True), nullable=True
-        )
+    completed_at: datetime | None = Field(
+        default=None, sa_column=Column(pg.TIMESTAMP(timezone=True), nullable=True)
     )
+
 
 class TransactionUpdateSchema(TransactionBaseSchema):
     pass
+
 
 class DepositRequestSchema(SQLModel):
     account_id: uuid.UUID
@@ -53,22 +50,26 @@ class DepositRequestSchema(SQLModel):
     amount: Decimal = Field(ge=0, decimal_places=2)
 
     description: str = Field(max_length=250)
-    
+
+
 class TransferRequestSchema(SQLModel):
     sender_account_id: uuid.UUID
-    reciever_account_id: str = Field(min_length=16, max_length=16)
-    amount: Decimal = Field(ge=0,decimal_places=2)
+    receiver_account_number: str = Field(min_length=16, max_length=16)
+    amount: Decimal = Field(ge=0, decimal_places=2)
     security_answer: str = Field(max_length=30)
     description: str = Field(max_length=250)
 
+
 class TransferOTPVerificationSchema(SQLModel):
-    transfer_refrence: str
+    transfer_reference: str
     otp: str = Field(min_length=6, max_length=6)
+
 
 class TransferResponseSchema(SQLModel):
     status: str
     message: str
     data: dict | None = None
+
 
 class CurrencyConversionSchema(SQLModel):
     amount: Decimal
@@ -78,4 +79,4 @@ class CurrencyConversionSchema(SQLModel):
     original_amount: Decimal
     converted_amount: Decimal
     conversion_fee: Decimal = Field(default=Decimal("0.00"))
-    
+

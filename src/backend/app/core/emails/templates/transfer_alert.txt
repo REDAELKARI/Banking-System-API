@@ -30,7 +30,7 @@ Dear {{ user_name }}
     From: {{ counterparty_name }}
     {% endif %}
     Description: {{ description }}
-    Refrence: {{ refrence }}
+    reference: {{ reference }}
     Date: {{ transaction_date }}
     Your Available Balance: {{ user_currency }} {{user_balance }}
 

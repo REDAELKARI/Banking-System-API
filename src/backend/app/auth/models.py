@@ -65,9 +65,9 @@ class User(BaseUserSchema, table=True):
         sa_relationship_kwargs={"foreign_keys":"Transaction.sender_id"}
     )
 
-    recieved_transactions: list["Transaction"] = Relationship(
-        back_populates="reciever",
-        sa_relationship_kwargs={"foreign_keys":"Transaction.reciever_id"}
+    received_transactions: list["Transaction"] = Relationship(
+        back_populates="receiver",
+        sa_relationship_kwargs={"foreign_keys":"Transaction.receiver_id"}
     )
 
     processed_transactions: list["Transaction"] = Relationship(

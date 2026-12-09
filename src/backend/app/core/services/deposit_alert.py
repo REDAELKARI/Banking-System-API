@@ -21,7 +21,7 @@ async def send_deposit_alert(
     currency: str,
     description: str,
     transaction_date: datetime,
-    refrence: str,
+    reference: str,
     balance: Decimal
 ) -> None:
     context = {
@@ -33,7 +33,7 @@ async def send_deposit_alert(
         "currency":currency,
         "description": description,
         "transaction_date": transaction_date,
-        "refrence": balance,
+        "reference": reference,
         "balance": balance,
         "site_name": settings.SITE_NAME,
         "support_email": settings.SUPPORT_EMAIL

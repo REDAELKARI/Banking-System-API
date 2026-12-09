@@ -43,9 +43,9 @@ async def mark_transaction_failed(
         await session.refresh(transaction)
 
         logger.error(
-            f"Transaction {transaction.refrence} failed",
+            f"Transaction {transaction.reference} failed",
             extra={
-                "refrence": transaction.refrence,
+                "reference": transaction.reference,
                 "reason":reason.value,
                 "details":failure_details
             }
