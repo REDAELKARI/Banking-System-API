@@ -25,7 +25,7 @@ def upgrade() -> None:
     sa.Column('amount', sa.Numeric(scale=2), nullable=False),
     sa.Column('description', sqlmodel.sql.sqltypes.AutoString(length=250), nullable=False),
     sa.Column('reference', sqlmodel.sql.sqltypes.AutoString(), nullable=False),
-    sa.Column('transaction_type', sa.Enum('Deposit', 'Withdrawel', 'Transfer', 'Reversal', 'Fee_Charged', 'Loan_Disbursement', 'Loan_Repayment', 'Interest_Credited', name='transactiontypeenum'), nullable=False),
+    sa.Column('transaction_type', sa.Enum('Deposit', 'Withdrawal', 'Transfer', 'Reversal', 'Fee_Charged', 'Loan_Disbursement', 'Loan_Repayment', 'Interest_Credited', name='transactiontypeenum'), nullable=False),
     sa.Column('transaction_category', sa.Enum('Credit', 'Debit', name='transactioncategoryenum'), nullable=False),
     sa.Column('status', sa.Enum('Pending', 'Completed', 'Failed', 'Reversed', 'Cancelled', name='transactionstatusenum'), nullable=False),
     sa.Column('balance_before', sa.Numeric(scale=2), nullable=False),

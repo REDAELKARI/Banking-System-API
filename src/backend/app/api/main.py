@@ -9,7 +9,7 @@ from src.backend.app.api.routes.bank_account import create as create_bank_accoun
 from src.backend.app.api.routes.bank_account import activate as activate_bank_account
 from src.backend.app.api.routes.bank_account import deposit
 from src.backend.app.api.routes.bank_account import transfer
-
+from src.backend.app.api.routes.bank_account import withdrawal
 
 
 
@@ -39,6 +39,7 @@ api_router.include_router(create_bank_account.router)
 api_router.include_router(activate_bank_account.router)
 api_router.include_router(deposit.router)
 api_router.include_router(transfer.router)
+api_router.include_router(withdrawal.router)
 
 
 

@@ -3,7 +3,7 @@ from enum import Enum
 
 class TransactionTypeEnum(str, Enum):
     Deposit = "deposit"
-    Withdrawel = "withdrawel"
+    Withdrawal = "Withdrawal"
     Transfer = "transfer"
     Reversal = "reversal"
     Fee_Charged = "fee_charged"
