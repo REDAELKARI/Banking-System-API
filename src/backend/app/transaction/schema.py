@@ -6,7 +6,7 @@ from sqlmodel import SQLModel, Field, Column
 from src.backend.app.transaction.enums import TransactionCategoryEnum,TransactionStatusEnum,TransactionTypeEnum
 from sqlalchemy.dialects import postgresql as pg
 from sqlalchemy.dialects.postgresql import JSONB
-
+from fastapi import Query
 
 class TransactionBaseSchema(SQLModel):
     amount: Annotated[Decimal, Field(decimal_places=2, ge=0)]
@@ -85,4 +85,84 @@ class WithdrawalRequestSchema(SQLModel):
     amount: Decimal  = Field(ge=0, decimal_places=2)
     username: str = Field(min_length=1, max_length=12)
     description: str = Field(max_length=250)
+    
+
+class TransactionHistoryResponseSchema(SQLModel):
+    id: uuid.UUID
+    reference: str
+    amount: Decimal
+    description: str
+    transaction_type: TransactionTypeEnum
+    transaction_category: TransactionCategoryEnum
+    transaction_status: TransactionStatusEnum
+    created_at: datetime
+    completed_at: datetime | None = None
+    balance_after: Decimal
+    currency: str | None = None
+    converted_amount: str | None = None
+    from_currency: str | None = None
+    to_currency: str | None = None
+    counterparty_name: str | None = None
+    counterparty_account: str | None = None
+
+
+class PaginatedTransactionResponseSchema(SQLModel):
+    total: int
+    skip: int
+    limit: int
+    transactions: list[TransactionHistoryResponseSchema]
+
+class TransactionFilterParamsSchema(SQLModel):
+    start_date: datetime | None = Query(
+        default=None,
+        description="Filter transaction from this date (inclusive)",
+        example="2026-01-01T00:00:00Z"
+    )
+    end_date: datetime | None = Query(
+        default=None,
+        description="Filter transaction until this date (inclusive)",
+        example="2026-12-01T00:00:00Z"
+    )
+    transaction_type: TransactionTypeEnum | None = Query(
+        default=None, description="Filter by transaction type"
+    )
+    transaction_category: TransactionCategoryEnum | None = Query(
+        default=None, description="Filter by transaction category"
+    )
+    status: TransactionStatusEnum | None = Query(
+        default=None, description="Filter by transaction status"
+    )
+    min_amount: Decimal | None = Query(
+        default=None,
+        ge= 0,
+        description="Filter transaction with amount greater than or equal to this value"
+    )
+    max_amount: Decimal | None = Query(
+        default=None,
+        ge= 0,
+        description="Filter transaction with amount less than or equal to this value"
+    )
+
+class StatementRequestSchema(SQLModel):
+    start_date: datetime
+    end_date: datetime
+    account_number: str | None = Field(
+        default=None,
+        min_length=16,
+        max_length=16,
+        description="16-digit account number for specific account statements"
+    )    
+
+class StatementResponseSchema(SQLModel):
+    status: str
+    message: str
+    task_id: str | None = None
+    statement_id: str | None = None
+    generated_at: datetime | None = None
+    expires_at: datetime | None = None
+
+class TransactionReviewSchema(SQLModel):
+    is_fraud: bool
+    notes: str | None = None
+    approve_transaction: bool = False
     
