@@ -26,7 +26,7 @@ def upgrade() -> None:
     sa.Column('key', sqlmodel.sql.sqltypes.AutoString(), nullable=False),
     sa.Column('user_id', sa.Uuid(), nullable=False),
     sa.Column('endpoint', sqlmodel.sql.sqltypes.AutoString(), nullable=False),
-    sa.Column('response_code', sqlmodel.sql.sqltypes.AutoString(), nullable=False),
+    sa.Column('response_code', sa.Integer(), nullable=False),
     sa.Column('response_body', postgresql.JSONB(astext_type=sa.Text()), nullable=True),
     sa.Column('created_at', postgresql.TIMESTAMP(timezone=True), server_default=sa.text('CURRENT_TIMESTAMP'), nullable=False),
     sa.Column('expires_at', postgresql.TIMESTAMP(timezone=True), nullable=False),
