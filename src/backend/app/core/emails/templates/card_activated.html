@@ -1,12 +1,11 @@
-{% extends "base.html" %} {% block title %} Bank Account Activated {% endblock
-%} {% block header %} Your Account is now Active {% endblock %} {% block content
-%}
+{% extends "base.html" %} {% block title %} Virtual Card Activated {% endblock
+%} {% block header %} Your Virtual Card is Now Active {% endblock %} {% block
+content %}
 
-<p>Dear {{full_name}},</p>
+<p>Dear {{ full_name }},</p>
 
 <p>
-  Great news! Your bank account has been fully activated, following successful
-  verification of your KYC information.
+  Great news!. Your virtual card has been activated and is now ready for use.
 </p>
 
 <div
@@ -17,19 +16,26 @@
     margin: 15px 0;
   "
 >
-  <h3 style="margin-top: 0">Account Details:</h3>
+  <h3 style="margin-top: 0">Card Details:</h3>
 
   <ul style="list-style-type: none; padding-left: 0">
     <li style="margin: 10px 0">
-      <strong> Account Number: </strong> {{ account_number }}
+      <strong> Card Type: </strong> {{ card_type }}
     </li>
     <li style="margin: 10px 0">
-      <strong> Account Name: </strong> {{ account_name }}
+      <strong> Card Number: </strong>{{ masked_card_number }}
+    </li>
+    <li style="margin: 10px 0"><strong> CVV: </strong> {{ cvv }}</li>
+    <li style="margin: 10px 0">
+      <strong> Expiry Date: </strong> {{ expiry_date }}
+    </li>
+
+    <li style="margin: 10px 0">
+      <strong> Daily Limit: </strong> {{ currency }} {{ daily_limit }}
     </li>
     <li style="margin: 10px 0">
-      <strong> Account Type: </strong>{{ account_type }}
+      <strong> Monthly Limit: </strong> {{ currency }} {{ monthly_limit }}
     </li>
-    <li style="margin: 10px 0"><strong> Currency: </strong> {{ currency }}</li>
   </ul>
 </div>
 
@@ -42,19 +48,29 @@
   "
 >
   <p style="margin: 0">
-    <strong>Your account is now fully operational.</strong> You can now:
+    <strong>Your card is now ready for use!</strong> You can:
   </p>
   <ul style="margin-top: 10px">
-    <li>Make deposits and withdrawals</li>
-    <li>View your account statements and transaction history</li>
-    <li>Use mobile banking and internet banking services</li>
-    <li>Access your account information anytime, anywhere</li>
+    <li>Make online purchases</li>
+    <li>Top up your card balance</li>
+    <li>Track your spending through your account</li>
+    <li>Manage your card settings and limits</li>
   </ul>
 </div>
 
-<p>
-  If you notice any suspicious activity on your account, please contact our
-  customer support team immediately.
-</p>
+<div
+  style="
+    background-color: #fff3cd;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 20px 0;
+  "
+>
+  <p style="margin: 0">
+    <strong>Security Tip:</strong> Please store your CVV securely and never
+    share it with anyone. This is the only time we will show your complete card
+    details in an email
+  </p>
+</div>
 
 {% endblock %}

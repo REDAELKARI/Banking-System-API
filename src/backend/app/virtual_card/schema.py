@@ -9,13 +9,13 @@ class VirtualCardBaseSchema(SQLModel):
     card_brand: VirtualCardBrandEnum = Field(default=VirtualCardBrandEnum.Visa)
     currency: VirtualCardCurrencyEnum
     card_status: VirtualCardStatusEnum = Field(default=VirtualCardStatusEnum.Pending)
-    daily_limit: float = Field(ge=0)
-    monthly_limit: float = Field(ge=0)
+    daily_limit: float = Field(gt=0)
+    monthly_limit: float = Field(gt=0)
     name_on_card: str = Field(max_length=50)
     expiry_date: date
     is_active: bool = Field(default=True)
     is_physical_card_requested: bool = Field(default=False)
-    block_card: CardBlockReasonEnum | None = None
+    block_reason: CardBlockReasonEnum | None = None
     block_reason_description: str | None = Field(default=None)
     card_number: str | None = Field(default=None)
     card_metadata: dict | None = Field(default = None)
@@ -26,7 +26,7 @@ class VirtualCardCreateSchema(VirtualCardBaseSchema):
 
 class VirtualCardReadSchema(VirtualCardBaseSchema):
     id: UUID
-    bank_acount_id: UUID
+    bank_account_id: UUID
     last_four_digits: str | None = None
     created_at: datetime
     updated_at: datetime | None = None
@@ -38,7 +38,7 @@ class VirtualCardUpdateSchema(VirtualCardBaseSchema):
 
 class VirtualCardBlockSchema(VirtualCardBaseSchema):
     block_reason: CardBlockReasonEnum = Field()
-    bloack_reason_description: str = Field()
+    block_reason_description: str = Field()
     blocked_at: datetime = Field()
     blocked_by: UUID = Field()
 
@@ -73,7 +73,7 @@ class CardDeleteResponseSchema(SQLModel):
     message: str
     deleted_at: datetime
 
-class CardBlockSchemma(SQLModel):
+class CardBlockSchema(SQLModel):
     block_reason: CardBlockReasonEnum
     block_reason_description: str = Field(max_length=250)
     

@@ -49,7 +49,7 @@ class VirtualCard(VirtualCardBaseSchema, table= True):
             server_default=text("CURRENT_TIMESTAMP")
         )
     )
-    last_top_up_date: datetime | None = Field(
+    blocked_at: datetime | None = Field(
             default= None,
             sa_column=Column(
                 pg.TIMESTAMP(timezone=True),

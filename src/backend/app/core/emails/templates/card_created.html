@@ -1,11 +1,12 @@
-{% extends "base.html" %} {% block title %} Virtual Card Activated {% endblock
-%} {% block header %} Your Virtual Card is Now Active {% endblock %} {% block
+{% extends "base.html" %} {% block title %} Virtual Card Created {% endblock %}
+{% block header %} Your Virtual Card Has Been Created {% endblock %} {% block
 content %}
 
-<p>Dear {{ full_name }},</p>
+<p>Dear {{full_name}},</p>
 
 <p>
-  Great news!. Your virtual card has been activated and is now ready for use.
+  Your virtual card has been created successfully and is pending activation.
+  Here are your card details:
 </p>
 
 <div
@@ -16,18 +17,18 @@ content %}
     margin: 15px 0;
   "
 >
-  <h3 style="margin-top: 0">Card Details:</h3>
-
   <ul style="list-style-type: none; padding-left: 0">
     <li style="margin: 10px 0">
       <strong> Card Type: </strong> {{ card_type }}
     </li>
     <li style="margin: 10px 0">
+      <strong> Card Currency: </strong> {{ currency }}
+    </li>
+    <li style="margin: 10px 0">
       <strong> Card Number: </strong>{{ masked_card_number }}
     </li>
-    <li style="margin: 10px 0"><strong> CVV: </strong> {{ cvv }}</li>
     <li style="margin: 10px 0">
-      <strong> Expiry Date: </strong> {{ expiry_date }}
+      <strong> Name on Card: </strong> {{ name_on_card }}
     </li>
 
     <li style="margin: 10px 0">
@@ -41,25 +42,6 @@ content %}
 
 <div
   style="
-    background-color: #e8f5e9;
-    padding: 15px;
-    border-radius: 5px;
-    margin: 20px 0;
-  "
->
-  <p style="margin: 0">
-    <strong>Your card is now ready for use!</strong> You can:
-  </p>
-  <ul style="margin-top: 10px">
-    <li>Make online purchases</li>
-    <li>Top up your card balance</li>
-    <li>Track your spending through your account</li>
-    <li>Manage your card settings and limits</li>
-  </ul>
-</div>
-
-<div
-  style="
     background-color: #fff3cd;
     padding: 15px;
     border-radius: 5px;
@@ -67,10 +49,14 @@ content %}
   "
 >
   <p style="margin: 0">
-    <strong>Security Tip:</strong> Please store your CVV securely and never
-    share it with anyone. This is the only time we will show your complete card
-    details in an email
+    <strong>Important:</strong> Your card is currently inactive. Our account
+    executives will review and activate your card shortly. You'll receive
+    another email once your card is activated and ready for use.
   </p>
 </div>
+<p>
+  For security reasons, your card's CVV will be provided separetely upon
+  activation.
+</p>
 
 {% endblock %}
