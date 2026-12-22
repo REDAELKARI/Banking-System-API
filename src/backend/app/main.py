@@ -8,6 +8,9 @@ from fastapi.responses import JSONResponse
 from src.backend.app.core.health import health_checker, ServiceStatus
 import asyncio
 import time
+from src.backend.app.core.rate_limit.middleware import RateLimitMiddleware
+
+
 
 logger = get_logger()
 
@@ -100,7 +103,7 @@ async def health_check():
 
         
 
-
+app.add_middleware(RateLimitMiddleware)
 app.include_router(api_router, prefix=settings.API_V1_STR)
 
 
