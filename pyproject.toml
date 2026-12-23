@@ -16,8 +16,11 @@ dependencies = [
     "fastapi[standard]>=0.142.2",
     "flower==2.0.1",
     "greenlet==3.1.1",
+    "joblib==1.4.2",
     "jsonpickle==1.4.2",
     "loguru==0.7.3",
+    "numpy==2.2.3",
+    "pandas==2.2.3",
     "phonenumbers==8.13.53",
     "pillow==11.1.0",
     "pip>=26.2.1",
@@ -30,5 +33,6 @@ dependencies = [
     "redis==5.0.3",
     "redisbeat==1.2.6",
     "reportlab==4.2.2",
+    "scikit-learn==1.6.1",
     "sqlmodel==0.0.22",
 ]
