@@ -14,7 +14,7 @@ class AISettings(BaseSettings):
         "velocity_amount": 0.2
     }
 
-    PETTERN_WEIGHTS: dict[str, float] = {
+    PATTERN_WEIGHTS: dict[str, float] = {
         "round_amounts": 0.2,
         "repeated_amounts": 0.2,
         "velocity": 0.6
@@ -51,7 +51,7 @@ class AISettings(BaseSettings):
         env_prefix="AI_"
     )
 
-AI_SETTINGS = AISettings()
+ai_settings = AISettings()
 
 
 
