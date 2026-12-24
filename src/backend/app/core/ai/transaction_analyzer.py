@@ -161,7 +161,7 @@ class TransactionAnalyzer:
 
         patterns = {
             "round_amounts": self._check_round_amounts(transaction, history),
-            "repeated_amount": self._check_repeated_amounts(transaction, history),
+            "repeated_amounts": self._check_repeated_amounts(transaction, history),
             "velocity":self._check_velocity(transaction, history)["combined_score"]
         }
 

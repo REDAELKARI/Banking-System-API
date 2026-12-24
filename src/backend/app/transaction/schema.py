@@ -173,10 +173,10 @@ class TransactionReviewSchema(SQLModel):
 class RiskHistoryParams(SQLModel):
     start_date: datetime | None = None
     end_date: datetime | None = None
-    min_score_risk: float | None = None
+    min_risk_score: float | None = None
     user_id: str | None = None
     skip: int = 0 
-    lmit: int = 20
+    limit: int = 20
 
 class RiskHistoryItemSchema(SQLModel):
     transaction_id: str
