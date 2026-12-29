@@ -37,6 +37,7 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+src/backend/app/core/management/commands/*
 
 # PyInstaller
 #  Usually these files are written by a python script from a template

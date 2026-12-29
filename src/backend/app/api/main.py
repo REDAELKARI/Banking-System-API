@@ -16,7 +16,7 @@ from src.backend.app.api.routes.card import (
     create as create_card, activate as activate_card, block, topup, delete as delete_card
 )
 from src.backend.app.api.routes.transaction import fraud_review, risk_history
-
+from src.backend.app.api.routes.ml import api
 
 api_router = APIRouter()
 
@@ -50,6 +50,7 @@ api_router.include_router(delete_card.router)
 api_router.include_router(block.router)
 api_router.include_router(fraud_review.router)
 api_router.include_router(risk_history.router)
+api_router.include_router(api.router)
 
 
 

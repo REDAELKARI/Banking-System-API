@@ -30,3 +30,5 @@ inspect-network:
 
 psql:
 	docker compose -f local.yml exec -it postgres psql -U admin -d banky
+
+docker compose -f local.yml exec api python -m src.backend.app.core.management.commands.seed_db
